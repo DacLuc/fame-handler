@@ -1,4 +1,16 @@
-# fame-handler
+# 🎉 fame-handler: Life is too short to be humble!
+
+Celebrate your GitHub fame — from your first star to full-blown celebrity. 🌟
+
+[![npm version](https://img.shields.io/npm/v/fame-handler)](https://www.npmjs.com/package/fame-handler)
+[![npm downloads](https://img.shields.io/npm/dm/fame-handler)](https://www.npmjs.com/package/fame-handler)
+
+---
+
+<p align="center">
+  <img src="https://i.programmerhumor.io/2021/09/programmerhumor-io-linux-memes-backend-memes-dc4064d1c27e030.jpg" alt="When your GitHub repo gets 1 star" width="800"><br>
+  <em>Source: ProgrammerHumor.io</em>
+</p>
 
 `fame-handler` is a read-only GitHub repository intelligence toolkit for maintainers. It turns repository metadata into an explainable fame score, milestones, growth trends, and practical maintenance signals.
 
