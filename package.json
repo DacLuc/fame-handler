@@ -1,31 +1,80 @@
 {
   "name": "fame-handler",
-  "version": "0.1.0",
-  "description": "Celebrate and handle fame when your GitHub repo gets its first star — and beyond!",
+  "version": "1.0.0",
+  "description": "GitHub repository intelligence, milestones, and maintainability insights.",
   "author": "Lucas Ho",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "fame-handler": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "build": "tsc",
-    "start": "tsx src/demo.ts"
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "package:check": "npm run build && npm pack --dry-run && publint && attw --pack . --profile esm-only",
+    "prepack": "npm run build"
   },
   "dependencies": {
-    "typescript": "^5.8.3"
+    "@octokit/plugin-retry": "^8.1.1",
+    "@octokit/plugin-throttling": "^11.0.5",
+    "@octokit/rest": "^22.0.1",
+    "commander": "^15.0.0",
+    "env-paths": "^4.0.0",
+    "picocolors": "^1.1.1",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
-    "ts-node": "^10.9.2",
-    "tsx": "^4.19.4"
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.13.3",
+    "@vitest/coverage-v8": "^4.1.10",
+    "eslint": "^10.8.0",
+    "prettier": "^3.9.6",
+    "publint": "^0.3.23",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.66.0",
+    "vitest": "^4.1.10"
+  },
+  "overrides": {
+    "esbuild": "0.28.1"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/DacLuc/fame-handler.git"
+    "url": "git+https://github.com/DacLuc/fame-handler.git"
   },
+  "bugs": {
+    "url": "https://github.com/DacLuc/fame-handler/issues"
+  },
+  "homepage": "https://github.com/DacLuc/fame-handler#readme",
   "keywords": [
-    "fame",
     "github",
+    "repository",
+    "analytics",
     "stars",
-    "celebration"
-  ],
-  "license": "MIT"
+    "cli",
+    "open-source"
+  ]
 }
